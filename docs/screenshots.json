@@ -1,0 +1,860 @@
+{
+    "clock": "2030-01-15T18:00:00+02:00",
+    "files": ["docs/pictures/model.svg", "docs/pictures/camera.svg"],
+    "states": {
+        "sensor.workshop_print_status": {
+            "state": "running",
+            "attributes": {}
+        },
+        "sensor.workshop_current_stage": {
+            "state": "printing",
+            "attributes": {}
+        },
+        "sensor.workshop_print_progress": {
+            "state": "43",
+            "attributes": {
+                "unit_of_measurement": "%"
+            }
+        },
+        "sensor.workshop_remaining_time": {
+            "state": "49",
+            "attributes": {
+                "unit_of_measurement": "min"
+            }
+        },
+        "sensor.workshop_end_time": {
+            "state": "2030-01-15T16:49:00+00:00",
+            "attributes": {
+                "device_class": "timestamp"
+            }
+        },
+        "sensor.workshop_current_layer": {
+            "state": "126",
+            "attributes": {}
+        },
+        "sensor.workshop_total_layers": {
+            "state": "292",
+            "attributes": {}
+        },
+        "sensor.workshop_task_name": {
+            "state": "Phone stand.3mf",
+            "attributes": {}
+        },
+        "sensor.workshop_print_weight": {
+            "state": "42.199999999999996",
+            "attributes": {
+                "unit_of_measurement": "g",
+                "AMS 1 Tray 1": 38.4,
+                "AMS 1 Tray 2": 3.8
+            }
+        },
+        "sensor.workshop_printer_name": {
+            "state": "Workshop",
+            "attributes": {}
+        },
+        "sensor.workshop_nozzle_temp": {
+            "state": "250",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.workshop_target_nozzle_temp": {
+            "state": "250",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.workshop_bed_temp": {
+            "state": "70",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.workshop_target_bed_temp": {
+            "state": "70",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.workshop_speed_profile": {
+            "state": "standard",
+            "attributes": {}
+        },
+        "select.workshop_printing_speed": {
+            "state": "standard",
+            "attributes": {
+                "options": ["silent", "standard", "sport", "ludicrous"]
+            }
+        },
+        "binary_sensor.workshop_online": {
+            "state": "on",
+            "attributes": {}
+        },
+        "binary_sensor.workshop_hms_errors": {
+            "state": "off",
+            "attributes": {}
+        },
+        "binary_sensor.workshop_print_error": {
+            "state": "off",
+            "attributes": {}
+        },
+        "button.workshop_pause": {
+            "state": "unknown",
+            "attributes": {}
+        },
+        "button.workshop_resume": {
+            "state": "unavailable",
+            "attributes": {}
+        },
+        "button.workshop_stop": {
+            "state": "unknown",
+            "attributes": {}
+        },
+        "light.workshop_chamber_light": {
+            "state": "on",
+            "attributes": {
+                "supported_color_modes": ["onoff"],
+                "color_mode": "onoff"
+            }
+        },
+        "image.workshop_cover_image": {
+            "state": "2030-01-15T14:00:00+00:00",
+            "attributes": {
+                "entity_picture": "/local/model.svg"
+            }
+        },
+        "camera.workshop_camera": {
+            "state": "streaming",
+            "attributes": {
+                "entity_picture": "/local/camera.svg"
+            }
+        },
+        "sensor.workshop_ams_1_tray_1": {
+            "state": "Generic PETG",
+            "attributes": {
+                "color": "#E8743BFF",
+                "cols": ["#E8743BFF"],
+                "type": "PETG",
+                "name": "Generic PETG",
+                "active": true,
+                "remain": 64,
+                "remain_enabled": true,
+                "slot": 1
+            }
+        },
+        "sensor.workshop_ams_1_tray_2": {
+            "state": "Generic PETG",
+            "attributes": {
+                "color": "#FFFFFFFF",
+                "cols": ["#FFFFFFFF"],
+                "type": "PETG",
+                "name": "Generic PETG",
+                "active": false,
+                "remain": 81,
+                "remain_enabled": true,
+                "slot": 2
+            }
+        },
+        "sensor.workshop_ams_1_tray_3": {
+            "state": "PLA Silk Multi-Color",
+            "attributes": {
+                "color": "#C12E1FFF",
+                "cols": ["#C12E1FFF", "#1F6FC1FF", "#F2C230FF"],
+                "type": "PLA",
+                "name": "PLA Silk Multi-Color",
+                "active": false,
+                "remain": -1,
+                "remain_enabled": false,
+                "slot": 3
+            }
+        },
+        "sensor.workshop_ams_1_tray_4": {
+            "state": "PLA-CF",
+            "attributes": {
+                "color": "#2B2B2BFF",
+                "cols": ["#2B2B2BFF"],
+                "type": "PLA-CF",
+                "name": "PLA-CF",
+                "active": false,
+                "remain": 35,
+                "remain_enabled": true,
+                "slot": 4
+            }
+        },
+        "sensor.workshop_ams_1_temperature": {
+            "state": "26.2",
+            "attributes": {
+                "unit_of_measurement": "°C"
+            }
+        },
+        "sensor.workshop_ams_1_humidity": {
+            "state": "29",
+            "attributes": {
+                "unit_of_measurement": "%"
+            }
+        },
+        "sensor.workshop_external_spool": {
+            "state": "Generic TPU",
+            "attributes": {
+                "color": "#3C8D5AFF",
+                "cols": ["#3C8D5AFF"],
+                "type": "TPU",
+                "name": "Generic TPU",
+                "active": false,
+                "remain": -1,
+                "remain_enabled": false
+            }
+        },
+        "sensor.office_print_status": {
+            "state": "pause",
+            "attributes": {}
+        },
+        "sensor.office_current_stage": {
+            "state": "paused_filament_runout",
+            "attributes": {}
+        },
+        "sensor.office_print_progress": {
+            "state": "71",
+            "attributes": {
+                "unit_of_measurement": "%"
+            }
+        },
+        "sensor.office_remaining_time": {
+            "state": "94",
+            "attributes": {
+                "unit_of_measurement": "min"
+            }
+        },
+        "sensor.office_end_time": {
+            "state": "2030-01-15T17:34:00+00:00",
+            "attributes": {
+                "device_class": "timestamp"
+            }
+        },
+        "sensor.office_current_layer": {
+            "state": "488",
+            "attributes": {}
+        },
+        "sensor.office_total_layers": {
+            "state": "690",
+            "attributes": {}
+        },
+        "sensor.office_task_name": {
+            "state": "Lampshade.3mf",
+            "attributes": {}
+        },
+        "sensor.office_print_weight": {
+            "state": "126.0",
+            "attributes": {
+                "unit_of_measurement": "g",
+                "AMS 1 Tray 1": 126.0
+            }
+        },
+        "sensor.office_printer_name": {
+            "state": "Office",
+            "attributes": {}
+        },
+        "sensor.office_nozzle_temp": {
+            "state": "180",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_target_nozzle_temp": {
+            "state": "180",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_left_nozzle_temp": {
+            "state": "180",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_left_target_nozzle_temp": {
+            "state": "180",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_right_nozzle_temp": {
+            "state": "32",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_right_target_nozzle_temp": {
+            "state": "0",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_bed_temp": {
+            "state": "55",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_target_bed_temp": {
+            "state": "55",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_chamber_temp": {
+            "state": "38",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_target_chamber_temp": {
+            "state": "0",
+            "attributes": {
+                "unit_of_measurement": "°C",
+                "device_class": "temperature"
+            }
+        },
+        "sensor.office_speed_profile": {
+            "state": "silent",
+            "attributes": {}
+        },
+        "select.office_printing_speed": {
+            "state": "unavailable",
+            "attributes": {
+                "options": ["silent", "standard", "sport", "ludicrous"]
+            }
+        },
+        "binary_sensor.office_online": {
+            "state": "on",
+            "attributes": {}
+        },
+        "binary_sensor.office_hms_errors": {
+            "state": "off",
+            "attributes": {}
+        },
+        "binary_sensor.office_print_error": {
+            "state": "off",
+            "attributes": {}
+        },
+        "button.office_pause": {
+            "state": "unavailable",
+            "attributes": {}
+        },
+        "button.office_resume": {
+            "state": "unknown",
+            "attributes": {}
+        },
+        "button.office_stop": {
+            "state": "unknown",
+            "attributes": {}
+        },
+        "light.office_chamber_light": {
+            "state": "off",
+            "attributes": {
+                "supported_color_modes": ["onoff"],
+                "color_mode": "onoff"
+            }
+        },
+        "image.office_cover_image": {
+            "state": "2030-01-15T14:00:00+00:00",
+            "attributes": {
+                "entity_picture": "/local/model.svg"
+            }
+        },
+        "camera.office_camera": {
+            "state": "streaming",
+            "attributes": {
+                "entity_picture": "/local/camera.svg"
+            }
+        },
+        "sensor.office_ams_1_tray_1": {
+            "state": "PLA Matte",
+            "attributes": {
+                "color": "#F2E6D0FF",
+                "cols": ["#F2E6D0FF"],
+                "type": "PLA",
+                "name": "PLA Matte",
+                "active": true,
+                "remain": 0,
+                "remain_enabled": true,
+                "slot": 1
+            }
+        },
+        "sensor.office_ams_1_tray_2": {
+            "state": "PLA Matte",
+            "attributes": {
+                "color": "#F2E6D0FF",
+                "cols": ["#F2E6D0FF"],
+                "type": "PLA",
+                "name": "PLA Matte",
+                "active": false,
+                "remain": 92,
+                "remain_enabled": true,
+                "slot": 2
+            }
+        },
+        "sensor.office_ams_1_tray_3": {
+            "state": "Generic PETG",
+            "attributes": {
+                "color": "#5B7C99FF",
+                "cols": ["#5B7C99FF"],
+                "type": "PETG",
+                "name": "Generic PETG",
+                "active": false,
+                "remain": -1,
+                "remain_enabled": false,
+                "slot": 3
+            }
+        },
+        "sensor.office_ams_1_tray_4": {
+            "state": "Support for PLA",
+            "attributes": {
+                "color": "#DDDDDDFF",
+                "cols": ["#DDDDDDFF"],
+                "type": "PVA",
+                "name": "Support for PLA",
+                "active": false,
+                "remain": 40,
+                "remain_enabled": true,
+                "slot": 4
+            }
+        },
+        "sensor.office_ams_1_temperature": {
+            "state": "31.0",
+            "attributes": {
+                "unit_of_measurement": "°C"
+            }
+        },
+        "sensor.office_ams_1_humidity": {
+            "state": "18",
+            "attributes": {
+                "unit_of_measurement": "%"
+            }
+        }
+    },
+    "entities": {
+        "sensor.workshop_print_status": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "print_status"
+        },
+        "sensor.workshop_current_stage": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "stage"
+        },
+        "sensor.workshop_print_progress": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "print_progress"
+        },
+        "sensor.workshop_remaining_time": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "remaining_time"
+        },
+        "sensor.workshop_end_time": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "end_time"
+        },
+        "sensor.workshop_current_layer": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "current_layer"
+        },
+        "sensor.workshop_total_layers": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "total_layers"
+        },
+        "sensor.workshop_task_name": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "subtask_name"
+        },
+        "sensor.workshop_print_weight": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "print_weight"
+        },
+        "sensor.workshop_printer_name": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "printer_name"
+        },
+        "sensor.workshop_nozzle_temp": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "nozzle_temp"
+        },
+        "sensor.workshop_target_nozzle_temp": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "target_nozzle_temp"
+        },
+        "sensor.workshop_bed_temp": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "bed_temp"
+        },
+        "sensor.workshop_target_bed_temp": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "target_bed_temp"
+        },
+        "sensor.workshop_speed_profile": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "speed_profile"
+        },
+        "select.workshop_printing_speed": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "printing_speed"
+        },
+        "binary_sensor.workshop_online": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "online"
+        },
+        "binary_sensor.workshop_hms_errors": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "hms_errors"
+        },
+        "binary_sensor.workshop_print_error": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "print_error"
+        },
+        "button.workshop_pause": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "pause"
+        },
+        "button.workshop_resume": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "resume"
+        },
+        "button.workshop_stop": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "stop"
+        },
+        "light.workshop_chamber_light": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "chamber_light"
+        },
+        "image.workshop_cover_image": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "cover_image"
+        },
+        "camera.workshop_camera": {
+            "device_id": "workshop",
+            "platform": "bambu_lab",
+            "translation_key": "camera"
+        },
+        "sensor.workshop_ams_1_tray_1": {
+            "device_id": "workshop_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.workshop_ams_1_tray_2": {
+            "device_id": "workshop_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.workshop_ams_1_tray_3": {
+            "device_id": "workshop_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.workshop_ams_1_tray_4": {
+            "device_id": "workshop_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.workshop_ams_1_temperature": {
+            "device_id": "workshop_ams",
+            "platform": "bambu_lab",
+            "translation_key": "ams_temp"
+        },
+        "sensor.workshop_ams_1_humidity": {
+            "device_id": "workshop_ams",
+            "platform": "bambu_lab",
+            "translation_key": "humidity"
+        },
+        "sensor.workshop_external_spool": {
+            "device_id": "workshop_spool",
+            "platform": "bambu_lab",
+            "translation_key": "external_spool"
+        },
+        "sensor.office_print_status": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "print_status"
+        },
+        "sensor.office_current_stage": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "stage"
+        },
+        "sensor.office_print_progress": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "print_progress"
+        },
+        "sensor.office_remaining_time": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "remaining_time"
+        },
+        "sensor.office_end_time": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "end_time"
+        },
+        "sensor.office_current_layer": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "current_layer"
+        },
+        "sensor.office_total_layers": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "total_layers"
+        },
+        "sensor.office_task_name": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "subtask_name"
+        },
+        "sensor.office_print_weight": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "print_weight"
+        },
+        "sensor.office_printer_name": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "printer_name"
+        },
+        "sensor.office_nozzle_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "nozzle_temp"
+        },
+        "sensor.office_target_nozzle_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "target_nozzle_temp"
+        },
+        "sensor.office_left_nozzle_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "left_nozzle_temp"
+        },
+        "sensor.office_left_target_nozzle_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "left_target_nozzle_temp"
+        },
+        "sensor.office_right_nozzle_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "right_nozzle_temp"
+        },
+        "sensor.office_right_target_nozzle_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "right_target_nozzle_temp"
+        },
+        "sensor.office_bed_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "bed_temp"
+        },
+        "sensor.office_target_bed_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "target_bed_temp"
+        },
+        "sensor.office_chamber_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "chamber_temp"
+        },
+        "sensor.office_target_chamber_temp": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "target_chamber_temp"
+        },
+        "sensor.office_speed_profile": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "speed_profile"
+        },
+        "select.office_printing_speed": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "printing_speed"
+        },
+        "binary_sensor.office_online": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "online"
+        },
+        "binary_sensor.office_hms_errors": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "hms_errors"
+        },
+        "binary_sensor.office_print_error": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "print_error"
+        },
+        "button.office_pause": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "pause"
+        },
+        "button.office_resume": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "resume"
+        },
+        "button.office_stop": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "stop"
+        },
+        "light.office_chamber_light": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "chamber_light"
+        },
+        "image.office_cover_image": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "cover_image"
+        },
+        "camera.office_camera": {
+            "device_id": "office",
+            "platform": "bambu_lab",
+            "translation_key": "camera"
+        },
+        "sensor.office_ams_1_tray_1": {
+            "device_id": "office_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.office_ams_1_tray_2": {
+            "device_id": "office_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.office_ams_1_tray_3": {
+            "device_id": "office_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.office_ams_1_tray_4": {
+            "device_id": "office_ams",
+            "platform": "bambu_lab",
+            "translation_key": "tray"
+        },
+        "sensor.office_ams_1_temperature": {
+            "device_id": "office_ams",
+            "platform": "bambu_lab",
+            "translation_key": "ams_temp"
+        },
+        "sensor.office_ams_1_humidity": {
+            "device_id": "office_ams",
+            "platform": "bambu_lab",
+            "translation_key": "humidity"
+        }
+    },
+    "devices": {
+        "workshop": {
+            "name": "P1S_EXAMPLE",
+            "model": "P1S"
+        },
+        "workshop_ams": {
+            "name": "P1S_EXAMPLE_AMS_1",
+            "model": "AMS",
+            "via_device_id": "workshop"
+        },
+        "workshop_spool": {
+            "name": "P1S_EXAMPLE_ExternalSpool",
+            "model": "External Spool",
+            "via_device_id": "workshop"
+        },
+        "office": {
+            "name": "H2D_EXAMPLE",
+            "model": "H2D"
+        },
+        "office_ams": {
+            "name": "H2D_EXAMPLE_AMS_1",
+            "model": "AMS 2 Pro",
+            "via_device_id": "office"
+        }
+    },
+    "shots": [
+        {
+            "name": "printing",
+            "width": 400,
+            "card": {
+                "type": "custom:bambu-printer-card",
+                "device": "workshop",
+                "first_picture": "model"
+            }
+        },
+        {
+            "name": "paused",
+            "width": 400,
+            "card": {
+                "type": "custom:bambu-printer-card",
+                "device": "office"
+            }
+        },
+        {
+            "name": "job-only",
+            "width": 400,
+            "card": {
+                "type": "custom:bambu-printer-card",
+                "device": "workshop",
+                "hide": ["light", "temperatures", "speed", "filaments"]
+            }
+        },
+        {
+            "name": "filaments-only",
+            "width": 400,
+            "card": {
+                "type": "custom:bambu-printer-card",
+                "device": "workshop",
+                "title": " ",
+                "icon": "",
+                "hide": ["state", "light", "picture", "job", "controls", "speed"]
+            }
+        }
+    ]
+}

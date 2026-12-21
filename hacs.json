@@ -1,0 +1,6 @@
+{
+    "name": "Bambu printer card",
+    "render_readme": true,
+    "filename": "bambu-printer-card.js",
+    "homeassistant": "2026.9.3"
+}
