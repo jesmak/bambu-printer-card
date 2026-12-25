@@ -1088,14 +1088,23 @@ function unitName(device, index) {
   const number = Number(id);
   return number >= FIRST_HT ? `AMS HT ${number - FIRST_HT + 1}` : `AMS ${id}`;
 }
-function printerOf(hass, deviceId) {
+var onDevices = /* @__PURE__ */ new WeakMap();
+function entriesByDevice(entities) {
+  const known = onDevices.get(entities);
+  if (known) return known;
   const byDevice = /* @__PURE__ */ new Map();
-  for (const entry of Object.values(hass.entities ?? {})) {
+  for (const entry of Object.values(entities)) {
     if (!entry?.device_id || entry.platform !== PLATFORM) continue;
     const entries = byDevice.get(entry.device_id);
     if (entries) entries.push(entry);
     else byDevice.set(entry.device_id, [entry]);
   }
+  onDevices.set(entities, byDevice);
+  return byDevice;
+}
+function printerOf(hass, deviceId) {
+  if (!hass.entities) return void 0;
+  const byDevice = entriesByDevice(hass.entities);
   const isPrinter = (id2) => byDevice.get(id2)?.some((entry) => keyOf(entry) === "sensor.print_status") ?? false;
   const id = [deviceId, hass.devices?.[deviceId ?? ""]?.via_device_id].find((one) => one && isPrinter(one));
   const device = id ? hass.devices?.[id] : void 0;
@@ -1129,6 +1138,9 @@ function printerOf(hass, deviceId) {
     }))
   );
   return { device, slots, units, spools };
+}
+function picturesOf({ slots }) {
+  return ["model", "camera"].filter((picture) => slots[picture]);
 }
 function heatersOf({ slots }) {
   const nozzles = slots.left_nozzle && slots.right_nozzle ? ["left_nozzle", "right_nozzle"] : ["nozzle"];
@@ -1208,7 +1220,9 @@ var BambuPrinterCardEditor = class extends i4 {
   render() {
     if (!this.hass) return A;
     const { config } = this;
-    const offered = partsOffered(printerOf(this.hass, config.device), config.hide);
+    const printer = printerOf(this.hass, config.device);
+    const offered = partsOffered(printer, config.hide);
+    const choosesPicture = !printer || picturesOf(printer).length > 1;
     const shown = shownOf(offered, config.hide);
     const icon = config.icon ?? DEFAULT_ICON;
     const schema = [
@@ -1223,7 +1237,7 @@ var BambuPrinterCardEditor = class extends i4 {
         selector: { device: { filter: { integration: "bambu_lab" }, entity: { domain: "image" } } }
       },
       shownField(offered, (part) => this.text(`editor.part_${part}`)),
-      ...shown.includes("picture") ? [dropdown("first_picture", FIRST_PICTURES, this.text)] : []
+      ...shown.includes("picture") && choosesPicture ? [dropdown("first_picture", FIRST_PICTURES, this.text)] : []
     ];
     return b2`<ha-form
             .hass=${this.hass}
@@ -1879,6 +1893,18 @@ function placeDialog(dialog, line) {
   const top = box.top + height <= window.innerHeight - DIALOG_EDGE_PX ? box.top : box.bottom - height;
   dialog.style.top = `${Math.max(top, DIALOG_EDGE_PX)}px`;
 }
+var pressedBeside = /* @__PURE__ */ new WeakSet();
+function closeBeside(event) {
+  const dialog = event.currentTarget;
+  const { clientX: x2, clientY: y3 } = event;
+  const box = dialog.getBoundingClientRect();
+  const beside = event.target === dialog && (x2 < box.left || x2 > box.right || y3 < box.top || y3 > box.bottom);
+  if (event.type === "pointerdown") {
+    pressedBeside[beside ? "add" : "delete"](dialog);
+  } else if (beside && pressedBeside.has(dialog)) {
+    dialog.close();
+  }
+}
 
 // src/size.ts
 var ROW_PX = 56;
@@ -1891,7 +1917,7 @@ var PROGRESS_PX = 4;
 var CONTROLS_PX = 32;
 var SPEED_PX = 42;
 var TILE = { height: 62, gap: 8, inLine: 3 };
-var GROUP = { frame: 36, row: 32 };
+var GROUP = { frame: 35, row: 32 };
 var GAP_PX = { least: 10, most: 22 };
 function heightOf(rows) {
   return rows * (ROW_PX + ROW_GAP_PX) - ROW_GAP_PX;
@@ -1936,6 +1962,7 @@ var styles = [
             --lit: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
             --error: var(--error-color, #db4437);
             --warning: var(--warning-color, #ffa600);
+            --info: var(--info-color, #039be5);
         }
 
         ha-card {
@@ -2160,6 +2187,18 @@ var styles = [
             display: none;
         }
 
+        .picture .view {
+            position: relative;
+        }
+
+        /* The hover's ring lies over the picture, which covers the ground. */
+        .picture .view::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+        }
+
         .picture .view:focus-visible {
             outline-offset: -2px;
         }
@@ -2221,6 +2260,7 @@ var styles = [
         }
 
         .action {
+            position: relative;
             flex: none;
             height: 32px;
             display: flex;
@@ -2232,6 +2272,13 @@ var styles = [
             white-space: nowrap;
             background: var(--lit);
             --mdc-icon-size: 18px;
+        }
+
+        /* A press just outside a button counts too, to the middle of the gap. */
+        .action::after {
+            content: "";
+            position: absolute;
+            inset: -4px;
         }
 
         .action.plain {
@@ -2355,7 +2402,7 @@ var styles = [
         /* The filaments */
 
         .group {
-            padding: 8px 12px 4px;
+            padding: 8px 8px 2px;
             border-radius: 10px;
             background: var(--tint);
         }
@@ -2366,7 +2413,7 @@ var styles = [
             justify-content: space-between;
             gap: 12px;
             height: 20px;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             font-size: 14px;
             line-height: 20px;
         }
@@ -2376,11 +2423,15 @@ var styles = [
             font-weight: 600;
         }
 
+        /* The row reaches 6 px past its text, for the lit area's 4 and the focus ring's 2. */
         .filament {
             position: relative;
             box-sizing: border-box;
-            width: 100%;
+            width: calc(100% + 12px);
             height: 32px;
+            margin-inline: -6px;
+            padding: 1px 6px 0;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -2389,14 +2440,18 @@ var styles = [
             line-height: 20px;
         }
 
-        .filament + .filament {
-            border-top: 1px solid var(--divider-color);
+        .filament + .filament::after {
+            content: "";
+            position: absolute;
+            inset: 0 6px auto;
+            height: 1px;
+            background: var(--divider-color);
         }
 
         .filament::before {
             content: "";
             position: absolute;
-            inset: 2px -8px;
+            inset: 3px 2px 2px;
             border-radius: 8px;
         }
 
@@ -2441,10 +2496,10 @@ var styles = [
 
         .tag {
             flex: none;
-            padding: 0 6px;
-            border-radius: 8px;
-            font-size: 11px;
-            line-height: 16px;
+            padding: 0 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            line-height: 18px;
             color: var(--tone);
             background: color-mix(in srgb, var(--tone) 15%, transparent);
         }
@@ -2545,8 +2600,8 @@ var styles = [
                 color: var(--primary-text-color);
             }
 
-            .picture .view:hover {
-                background: color-mix(in srgb, var(--secondary-text-color) 24%, transparent);
+            .picture .view:hover::after {
+                box-shadow: inset 0 0 0 2px var(--primary-text-color);
             }
 
             .action:not(:disabled, .main, .stop):hover {
@@ -2600,15 +2655,15 @@ var TONES2 = {
   offline: "var(--secondary-text-color)",
   idle: "var(--state-icon-color, var(--secondary-text-color))",
   failed: "var(--state-icon-color, var(--secondary-text-color))",
-  prepare: "var(--primary-color)",
-  running: "var(--primary-color)",
+  prepare: "var(--info)",
+  running: "var(--info)",
   pause: "var(--warning)",
   finish: "var(--success-color, #43a047)"
 };
 var PROBLEM_LOOKS = {
   error: { icon: "mdi:alert-circle", color: "var(--error)" },
   warning: { icon: "mdi:alert", color: "var(--warning)" },
-  info: { icon: "mdi:information", color: "var(--info-color, #039be5)" }
+  info: { icon: "mdi:information", color: "var(--info)" }
 };
 var PICTURE_ICONS = { model: "mdi:cube-outline", camera: "mdi:cctv" };
 var SPEED_ICONS = {
@@ -2631,21 +2686,22 @@ var BambuPrinterCard = class extends i4 {
     /** Changes shown as made until the printer reports them, by entity. */
     this.pending = /* @__PURE__ */ new Map();
     this.resizes = new ResizeObserver(() => this.fit());
+    this.inView = true;
+    this.views = new IntersectionObserver((entries) => {
+      const before = this.inView;
+      this.inView = entries[entries.length - 1].isIntersecting;
+      if (this.inView && !before) this.nextFrame();
+    });
     this.closed = () => {
       this.stopFollowing();
       this.dialogShows = void 0;
     };
-    this.dialogClicked = (event) => {
-      const dialog = event.currentTarget;
-      if (event.target !== dialog) return;
-      const box = dialog.getBoundingClientRect();
-      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-      if (!inside) dialog.close();
-    };
     this.place = () => {
       const dialog = this.dialog();
       const card = this.renderRoot.querySelector("ha-card");
-      if (dialog?.open && card) placeDialog(dialog, card);
+      if (!dialog?.open || !card) return;
+      placeDialog(dialog, card);
+      fitSegments(dialog);
     };
     this.dialogResizes = new ResizeObserver(this.place);
     this.enlarge = () => {
@@ -2680,13 +2736,13 @@ var BambuPrinterCard = class extends i4 {
   connectedCallback() {
     super.connectedCallback();
     this.resizes.observe(this);
-    this.frames = window.setInterval(() => {
-      if (document.visibilityState === "visible" && this.shows("picture") && this.picture() === "camera") this.frame = Date.now();
-    }, CAMERA_MS);
+    this.views.observe(this);
+    this.frames = window.setInterval(() => this.nextFrame(), CAMERA_MS);
   }
   disconnectedCallback() {
     super.disconnectedCallback();
     this.resizes.disconnect();
+    this.views.disconnect();
     window.clearInterval(this.frames);
     this.stopFollowing();
     this.dialog()?.close();
@@ -2738,7 +2794,12 @@ var BambuPrinterCard = class extends i4 {
   }
   /** The pictures the printer has, in the order they are offered. */
   pictures() {
-    return ["model", "camera"].filter((picture) => this.printer?.slots[picture]);
+    return this.printer ? picturesOf(this.printer) : [];
+  }
+  /** Fetches the camera's picture anew, while it is on the card and the card is seen. */
+  nextFrame() {
+    if (!this.inView || document.visibilityState !== "visible") return;
+    if (this.shows("picture") && this.picture() === "camera") this.frame = Date.now();
   }
   /** The picture shown: the one picked, or the one the config starts with, or the only one there is. */
   picture() {
@@ -2882,7 +2943,6 @@ var BambuPrinterCard = class extends i4 {
     }
     if (dialog?.open) {
       markBar(this, dialog.querySelector(".look-scroll"));
-      fitSegments(this.renderRoot);
       this.place();
     }
     this.fit();
@@ -2913,7 +2973,13 @@ var BambuPrinterCard = class extends i4 {
     return b2`<ha-card class="look-dims" style=${style}>
             ${header}
             ${parts.length ? b2`<div class="body">${parts}</div>` : header === A ? problem("setup", this.text("card.nothing_shown")) : A}
-            <dialog class="look-dialog" aria-label=${this.dialogTitle()} @close=${this.closed} @click=${this.dialogClicked}>
+            <dialog
+                class="look-dialog"
+                aria-label=${this.dialogTitle()}
+                @close=${this.closed}
+                @pointerdown=${closeBeside}
+                @click=${closeBeside}
+            >
                 ${this.dialogShows === "picture" ? this.largePicture(hass) : this.dialogShows ? this.problemList() : A}
             </dialog>
         </ha-card>`;
@@ -2984,7 +3050,7 @@ var BambuPrinterCard = class extends i4 {
     if (!busy(phase)) return ["", ""];
     const stage = stageOf(hass, printer);
     const layers = [this.entity("layer"), this.entity("layers")].map((entity) => numberOf(entity?.state));
-    const line = stage && stage !== OWN_PAUSE ? this.stageName(stage) : layers[1] ? this.text("card.layer", { layer: String(layers[0] ?? 0), layers: String(layers[1]) }) : "";
+    const line = stage && stage !== OWN_PAUSE ? this.stageName(stage) : layers[1] && phase !== "prepare" ? this.text("card.layer", { layer: String(layers[0] ?? 0), layers: String(layers[1]) }) : "";
     const minutes = minutesLeft(hass, printer);
     if (!minutes) return [line, ""];
     const left = this.text(minutes < 60 ? "card.minutes" : "card.hours", {
@@ -3220,7 +3286,7 @@ var BambuPrinterCard = class extends i4 {
         >
             <span class="spool" style=${ground}></span>
             <span class="what cut">${type} <span class="small">${about}</span></span>
-            ${used ? b2`<span class="tag" style="--tone: ${out ? "var(--warning)" : "var(--primary-color)"}"
+            ${used ? b2`<span class="tag" style="--tone: ${out ? "var(--warning)" : "var(--info)"}"
                           >${this.text(out ? "card.run_out" : "card.in_use")}</span
                       >` : A}
             ${grams ? b2`<span class="grams">${whole(hass, grams, true)} g</span>` : A}

@@ -6,10 +6,14 @@ and the filaments.
 [![GitHub Release][releases-shield]][releases] [![GitHub Release Date][release-date-shield]][releases] [![Downloads][downloads-shield]][releases] [![Marketplace][marketplace-shield]][marketplace] [![License][license-shield]](LICENSE)
 
 <p>
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/printing-light.png#gh-light-mode-only" width="400" alt="A printer 43 percent into a phone stand, with a picture of the model, the controls, the temperatures, the speed and five filaments">
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/printing-dark.png#gh-dark-mode-only" width="400" alt="A printer 43 percent into a phone stand, with a picture of the model, the controls, the temperatures, the speed and five filaments">
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/paused-light.png#gh-light-mode-only" width="400" alt="A printer with two nozzles, paused because its filament ran out, with the camera's picture and the spool that ran out marked">
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/paused-dark.png#gh-dark-mode-only" width="400" alt="A printer with two nozzles, paused because its filament ran out, with the camera's picture and the spool that ran out marked">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/printing-dark.png">
+  <img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/printing-light.png" width="400" alt="A printer 43 percent into a phone stand, with a picture of the model, the controls, the temperatures, the speed and five filaments">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/paused-dark.png">
+  <img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/paused-light.png" width="400" alt="A printer with two nozzles, paused because its filament ran out, with the camera's picture and the spool that ran out marked">
+</picture>
 </p>
 
 ## What is it?
@@ -73,10 +77,11 @@ The header is left out when it has nothing to show, that is, with the title and 
 ## What it shows
 
 - **The header:** the printer's name, its state and a button for the chamber light.
-- **The job:** its name, how much of it is done, the layer and when it will be ready. While the printer prepares, what it
-  is doing takes the layer's place. An error, the reason the printer paused by itself or a warning takes the place of
-  both lines, and a tap opens all of them in full, with a link to Bambu's guide when there is one. What the printer
-  only wants to tell is listed there too, but doesn't take the lines' place.
+- **The job:** its name, how much of it is done, the layer and when it will be ready. When the printer does something
+  else than print, such as heat the bed or change the filament, that takes the layer's place. An error, the reason the
+  printer paused by itself or a warning takes the place of both lines, and a tap opens all of them in full, with a link
+  to Bambu's guide when there is one. What the printer only wants to tell is listed there too, but doesn't take the
+  lines' place.
 - **The picture:** the model or the camera, switched with the two buttons on it. A tap opens it larger, with the camera
   live. On the card the camera's picture changes every ten seconds, as it does in the larger one when the integration is
   set to give the camera as an image.
@@ -113,8 +118,10 @@ first_picture: model
 
 The job on one card, and the temperatures and the filaments on another with no header.
 
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/job-only-light.png#gh-light-mode-only" width="410" alt="A card with only the job, its picture and its controls">
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/job-only-dark.png#gh-dark-mode-only" width="410" alt="A card with only the job, its picture and its controls">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/job-only-dark.png">
+  <img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/job-only-light.png" width="410" alt="A card with only the job, its picture and its controls">
+</picture>
 
 ```yaml
 type: custom:bambu-printer-card
@@ -126,8 +133,10 @@ hide:
   - filaments
 ```
 
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/filaments-only-light.png#gh-light-mode-only" width="410" alt="A card with only the temperatures and the filaments, without a header">
-<img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/filaments-only-dark.png#gh-dark-mode-only" width="410" alt="A card with only the temperatures and the filaments, without a header">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/filaments-only-dark.png">
+  <img src="https://raw.githubusercontent.com/jesmak/bambu-printer-card/main/docs/images/filaments-only-light.png" width="410" alt="A card with only the temperatures and the filaments, without a header">
+</picture>
 
 ```yaml
 type: custom:bambu-printer-card

@@ -6,7 +6,7 @@ import { customElement, property, state } from "lit/decorators.js";
 import { Typing, dropdown, helperOf, hiddenOf, shownField, shownOf, typedOnly } from "./editor-parts";
 import type { HomeAssistant } from "./hass";
 import { browserLanguage, translate } from "./localize/localize";
-import { hasPart, printerOf } from "./printer";
+import { hasPart, picturesOf, printerOf } from "./printer";
 import type { Printer } from "./printer";
 import { DEFAULT_ICON, FIRST_PICTURES, PARTS } from "./types";
 import type { BambuPrinterCardConfig, Part } from "./types";
@@ -52,7 +52,9 @@ export class BambuPrinterCardEditor extends LitElement {
     protected render(): TemplateResult | typeof nothing {
         if (!this.hass) return nothing;
         const { config } = this;
-        const offered = partsOffered(printerOf(this.hass, config.device), config.hide);
+        const printer = printerOf(this.hass, config.device);
+        const offered = partsOffered(printer, config.hide);
+        const choosesPicture = !printer || picturesOf(printer).length > 1;
         const shown = shownOf(offered, config.hide);
         const icon = config.icon ?? DEFAULT_ICON;
         const schema = [
@@ -67,7 +69,7 @@ export class BambuPrinterCardEditor extends LitElement {
                 selector: { device: { filter: { integration: "bambu_lab" }, entity: { domain: "image" } } },
             },
             shownField(offered, (part) => this.text(`editor.part_${part}`)),
-            ...(shown.includes("picture") ? [dropdown("first_picture", FIRST_PICTURES, this.text)] : []),
+            ...(shown.includes("picture") && choosesPicture ? [dropdown("first_picture", FIRST_PICTURES, this.text)] : []),
         ];
         return html`<ha-form
             .hass=${this.hass}

@@ -18,6 +18,7 @@ export const styles: CSSResultGroup = [
             --lit: color-mix(in srgb, var(--secondary-text-color) 12%, transparent);
             --error: var(--error-color, #db4437);
             --warning: var(--warning-color, #ffa600);
+            --info: var(--info-color, #039be5);
         }
 
         ha-card {
@@ -242,6 +243,18 @@ export const styles: CSSResultGroup = [
             display: none;
         }
 
+        .picture .view {
+            position: relative;
+        }
+
+        /* The hover's ring lies over the picture, which covers the ground. */
+        .picture .view::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+        }
+
         .picture .view:focus-visible {
             outline-offset: -2px;
         }
@@ -303,6 +316,7 @@ export const styles: CSSResultGroup = [
         }
 
         .action {
+            position: relative;
             flex: none;
             height: 32px;
             display: flex;
@@ -314,6 +328,13 @@ export const styles: CSSResultGroup = [
             white-space: nowrap;
             background: var(--lit);
             --mdc-icon-size: 18px;
+        }
+
+        /* A press just outside a button counts too, to the middle of the gap. */
+        .action::after {
+            content: "";
+            position: absolute;
+            inset: -4px;
         }
 
         .action.plain {
@@ -437,7 +458,7 @@ export const styles: CSSResultGroup = [
         /* The filaments */
 
         .group {
-            padding: 8px 12px 4px;
+            padding: 8px 8px 2px;
             border-radius: 10px;
             background: var(--tint);
         }
@@ -448,7 +469,7 @@ export const styles: CSSResultGroup = [
             justify-content: space-between;
             gap: 12px;
             height: 20px;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             font-size: 14px;
             line-height: 20px;
         }
@@ -458,11 +479,15 @@ export const styles: CSSResultGroup = [
             font-weight: 600;
         }
 
+        /* The row reaches 6 px past its text, for the lit area's 4 and the focus ring's 2. */
         .filament {
             position: relative;
             box-sizing: border-box;
-            width: 100%;
+            width: calc(100% + 12px);
             height: 32px;
+            margin-inline: -6px;
+            padding: 1px 6px 0;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -471,14 +496,18 @@ export const styles: CSSResultGroup = [
             line-height: 20px;
         }
 
-        .filament + .filament {
-            border-top: 1px solid var(--divider-color);
+        .filament + .filament::after {
+            content: "";
+            position: absolute;
+            inset: 0 6px auto;
+            height: 1px;
+            background: var(--divider-color);
         }
 
         .filament::before {
             content: "";
             position: absolute;
-            inset: 2px -8px;
+            inset: 3px 2px 2px;
             border-radius: 8px;
         }
 
@@ -523,10 +552,10 @@ export const styles: CSSResultGroup = [
 
         .tag {
             flex: none;
-            padding: 0 6px;
-            border-radius: 8px;
-            font-size: 11px;
-            line-height: 16px;
+            padding: 0 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            line-height: 18px;
             color: var(--tone);
             background: color-mix(in srgb, var(--tone) 15%, transparent);
         }
@@ -627,8 +656,8 @@ export const styles: CSSResultGroup = [
                 color: var(--primary-text-color);
             }
 
-            .picture .view:hover {
-                background: color-mix(in srgb, var(--secondary-text-color) 24%, transparent);
+            .picture .view:hover::after {
+                box-shadow: inset 0 0 0 2px var(--primary-text-color);
             }
 
             .action:not(:disabled, .main, .stop):hover {

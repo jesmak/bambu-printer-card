@@ -7,7 +7,7 @@ function languageOf(hass: HomeAssistant): string | undefined {
     return hass.locale?.language ?? hass.language;
 }
 
-export function timeZoneOf(hass: HomeAssistant): string | undefined {
+function timeZoneOf(hass: HomeAssistant): string | undefined {
     return hass.locale?.time_zone === "server" ? hass.config?.time_zone : undefined;
 }
 

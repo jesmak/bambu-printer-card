@@ -16,7 +16,7 @@ const PROGRESS_PX = 4;
 const CONTROLS_PX = 32;
 const SPEED_PX = 42;
 const TILE = { height: 62, gap: 8, inLine: 3 };
-const GROUP = { frame: 36, row: 32 };
+const GROUP = { frame: 35, row: 32 };
 
 /** The gap between two parts grows from the first to the second by what whole rows leave over. */
 const GAP_PX = { least: 10, most: 22 };

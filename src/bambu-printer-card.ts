@@ -15,8 +15,8 @@ import type { HassEntity, HomeAssistant } from "./hass";
 import { busy, endOf, filamentOf, gramsOf, jobName, minutesLeft, numberOf, phaseOf, problemsOf, stageOf, stateOf, usable } from "./job";
 import type { Phase, Problem } from "./job";
 import { browserLanguage, translate } from "./localize/localize";
-import { fitSegments, markBar, placeDialog, problem, segments } from "./look";
-import { filamentGroups, hasPart, heatersOf, printerOf } from "./printer";
+import { closeBeside, fitSegments, markBar, placeDialog, problem, segments } from "./look";
+import { filamentGroups, hasPart, heatersOf, picturesOf, printerOf } from "./printer";
 import type { FilamentGroup, Heater, Printer, Slot, Tray, Unit } from "./printer";
 import { heightOf, sizeOf, tilesInLine } from "./size";
 import { styles } from "./styles";
@@ -56,8 +56,8 @@ const TONES: Record<Phase, string> = {
     offline: "var(--secondary-text-color)",
     idle: "var(--state-icon-color, var(--secondary-text-color))",
     failed: "var(--state-icon-color, var(--secondary-text-color))",
-    prepare: "var(--primary-color)",
-    running: "var(--primary-color)",
+    prepare: "var(--info)",
+    running: "var(--info)",
     pause: "var(--warning)",
     finish: "var(--success-color, #43a047)",
 };
@@ -65,7 +65,7 @@ const TONES: Record<Phase, string> = {
 const PROBLEM_LOOKS: Record<Problem["tone"], { icon: string; color: string }> = {
     error: { icon: "mdi:alert-circle", color: "var(--error)" },
     warning: { icon: "mdi:alert", color: "var(--warning)" },
-    info: { icon: "mdi:information", color: "var(--info-color, #039be5)" },
+    info: { icon: "mdi:information", color: "var(--info)" },
 };
 
 const PICTURE_ICONS: Record<Picture, string> = { model: "mdi:cube-outline", camera: "mdi:cctv" };
@@ -118,6 +118,13 @@ export class BambuPrinterCard extends LitElement {
     private frames?: number;
     private jobIsOn?: boolean;
     private readonly resizes = new ResizeObserver(() => this.fit());
+    private inView = true;
+    private readonly views = new IntersectionObserver((entries) => {
+        const before = this.inView;
+        // The newest is last.
+        this.inView = entries[entries.length - 1].isIntersecting;
+        if (this.inView && !before) this.nextFrame();
+    });
 
     public static getStubConfig(hass?: HomeAssistant): Record<string, unknown> {
         const ids = Object.keys(hass?.devices ?? {});
@@ -152,14 +159,14 @@ export class BambuPrinterCard extends LitElement {
     public connectedCallback(): void {
         super.connectedCallback();
         this.resizes.observe(this);
-        this.frames = window.setInterval(() => {
-            if (document.visibilityState === "visible" && this.shows("picture") && this.picture() === "camera") this.frame = Date.now();
-        }, CAMERA_MS);
+        this.views.observe(this);
+        this.frames = window.setInterval(() => this.nextFrame(), CAMERA_MS);
     }
 
     public disconnectedCallback(): void {
         super.disconnectedCallback();
         this.resizes.disconnect();
+        this.views.disconnect();
         window.clearInterval(this.frames);
         this.stopFollowing();
         this.dialog()?.close();
@@ -227,7 +234,13 @@ export class BambuPrinterCard extends LitElement {
 
     /** The pictures the printer has, in the order they are offered. */
     private pictures(): Picture[] {
-        return (["model", "camera"] as const).filter((picture) => this.printer?.slots[picture]);
+        return this.printer ? picturesOf(this.printer) : [];
+    }
+
+    /** Fetches the camera's picture anew, while it is on the card and the card is seen. */
+    private nextFrame(): void {
+        if (!this.inView || document.visibilityState !== "visible") return;
+        if (this.shows("picture") && this.picture() === "camera") this.frame = Date.now();
     }
 
     /** The picture shown: the one picked, or the one the config starts with, or the only one there is. */
@@ -331,18 +344,13 @@ export class BambuPrinterCard extends LitElement {
         this.dialogShows = undefined;
     };
 
-    private readonly dialogClicked = (event: MouseEvent): void => {
-        const dialog = event.currentTarget as HTMLDialogElement;
-        if (event.target !== dialog) return;
-        const box = dialog.getBoundingClientRect();
-        const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-        if (!inside) dialog.close();
-    };
-
     private readonly place = (): void => {
         const dialog = this.dialog();
         const card = this.renderRoot.querySelector<HTMLElement>("ha-card");
-        if (dialog?.open && card) placeDialog(dialog, card);
+        if (!dialog?.open || !card) return;
+        placeDialog(dialog, card);
+        // The dialog has its width only once it is placed.
+        fitSegments(dialog);
     };
 
     private readonly dialogResizes = new ResizeObserver(this.place);
@@ -417,7 +425,6 @@ export class BambuPrinterCard extends LitElement {
         }
         if (dialog?.open) {
             markBar(this, dialog.querySelector<HTMLElement>(".look-scroll"));
-            fitSegments(this.renderRoot);
             this.place();
         }
         this.fit();
@@ -457,7 +464,13 @@ export class BambuPrinterCard extends LitElement {
                       ? problem("setup", this.text("card.nothing_shown"))
                       : nothing
             }
-            <dialog class="look-dialog" aria-label=${this.dialogTitle()} @close=${this.closed} @click=${this.dialogClicked}>
+            <dialog
+                class="look-dialog"
+                aria-label=${this.dialogTitle()}
+                @close=${this.closed}
+                @pointerdown=${closeBeside}
+                @click=${closeBeside}
+            >
                 ${this.dialogShows === "picture" ? this.largePicture(hass) : this.dialogShows ? this.problemList() : nothing}
             </dialog>
         </ha-card>`;
@@ -542,10 +555,11 @@ export class BambuPrinterCard extends LitElement {
 
         const stage = stageOf(hass, printer);
         const layers = [this.entity("layer"), this.entity("layers")].map((entity) => numberOf(entity?.state));
+        // Until the job runs, the layers are still the last job's.
         const line =
             stage && stage !== OWN_PAUSE
                 ? this.stageName(stage)
-                : layers[1]
+                : layers[1] && phase !== "prepare"
                   ? this.text("card.layer", { layer: String(layers[0] ?? 0), layers: String(layers[1]) })
                   : "";
         const minutes = minutesLeft(hass, printer);
@@ -844,7 +858,7 @@ export class BambuPrinterCard extends LitElement {
             <span class="what cut">${type} <span class="small">${about}</span></span>
             ${
                 used
-                    ? html`<span class="tag" style="--tone: ${out ? "var(--warning)" : "var(--primary-color)"}"
+                    ? html`<span class="tag" style="--tone: ${out ? "var(--warning)" : "var(--info)"}"
                           >${this.text(out ? "card.run_out" : "card.in_use")}</span
                       >`
                     : nothing

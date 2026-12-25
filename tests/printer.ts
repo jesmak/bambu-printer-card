@@ -13,7 +13,7 @@ export interface Setup {
     trays?: Record<string, unknown>;
 }
 
-export const RUNNING: Record<string, string | undefined> = {
+const RUNNING: Record<string, string | undefined> = {
     "sensor.print_status": "running",
     "sensor.stage": "printing",
     "sensor.print_progress": "43",
@@ -92,5 +92,9 @@ export function entityOf(hass: HomeAssistant, key: string): HassEntity {
 /** The same Home Assistant with one of the printer's entities in another state. */
 export function changed(hass: HomeAssistant, key: string, state: string): HomeAssistant {
     const entity = entityOf(hass, key);
-    return { ...hass, states: { ...hass.states, [entity.entity_id]: { ...entity, state } } };
+    return replaced(hass, { ...entity, state });
+}
+
+export function replaced(hass: HomeAssistant, entity: HassEntity): HomeAssistant {
+    return { ...hass, states: { ...hass.states, [entity.entity_id]: entity } };
 }

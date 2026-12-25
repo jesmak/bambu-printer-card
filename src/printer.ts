@@ -4,7 +4,7 @@
  * their own, tied to the printer's.
  */
 import type { DeviceEntry, EntityEntry, HomeAssistant } from "./hass";
-import type { Part } from "./types";
+import type { Part, Picture } from "./types";
 
 const PLATFORM = "bambu_lab";
 
@@ -86,15 +86,27 @@ function unitName(device: DeviceEntry, index: number): string {
     return number >= FIRST_HT ? `AMS HT ${number - FIRST_HT + 1}` : `AMS ${id}`;
 }
 
-/** The printer behind a device, which may be one of its AMS units or spools. None when it isn't a printer of this integration. */
-export function printerOf(hass: HomeAssistant, deviceId: string | undefined): Printer | undefined {
+/** Each entity registry's entities of this integration by their device, so the registry is gone through only once. */
+const onDevices = new WeakMap<NonNullable<HomeAssistant["entities"]>, Map<string, EntityEntry[]>>();
+
+function entriesByDevice(entities: NonNullable<HomeAssistant["entities"]>): Map<string, EntityEntry[]> {
+    const known = onDevices.get(entities);
+    if (known) return known;
     const byDevice = new Map<string, EntityEntry[]>();
-    for (const entry of Object.values(hass.entities ?? {})) {
+    for (const entry of Object.values(entities)) {
         if (!entry?.device_id || entry.platform !== PLATFORM) continue;
         const entries = byDevice.get(entry.device_id);
         if (entries) entries.push(entry);
         else byDevice.set(entry.device_id, [entry]);
     }
+    onDevices.set(entities, byDevice);
+    return byDevice;
+}
+
+/** The printer behind a device, which may be one of its AMS units or spools. None when it isn't a printer of this integration. */
+export function printerOf(hass: HomeAssistant, deviceId: string | undefined): Printer | undefined {
+    if (!hass.entities) return undefined;
+    const byDevice = entriesByDevice(hass.entities);
     const isPrinter = (id: string) => byDevice.get(id)?.some((entry) => keyOf(entry) === "sensor.print_status") ?? false;
     const id = [deviceId, hass.devices?.[deviceId ?? ""]?.via_device_id].find((one) => one && isPrinter(one));
     const device = id ? hass.devices?.[id] : undefined;
@@ -140,6 +152,11 @@ export function printerOf(hass: HomeAssistant, deviceId: string | undefined): Pr
         })),
     );
     return { device, slots, units, spools };
+}
+
+/** The pictures the printer has, in the order they are offered. */
+export function picturesOf({ slots }: Printer): Picture[] {
+    return (["model", "camera"] as const).filter((picture) => slots[picture]);
 }
 
 /** The temperatures the printer has. With two nozzles, each is shown instead of the one in use. */
